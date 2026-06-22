@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listing Description Prompt Builder</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f6f7fb;
+      color: #1f2937;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #111827, #374151);
+      color: white;
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .form-label {
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .helper {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    #promptOutput {
+      min-height: 360px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .badge-soft {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+
+    .required-dot {
+      color: #dc2626;
+    }
+
+    .small-title {
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .78rem;
+      color: #6b7280;
+      font-weight: 800;
+    }
+
+    .copy-status {
+      font-size: .9rem;
+      color: #15803d;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-4 py-lg-5">
+
+    <section class="hero">
+      <span class="badge badge-soft mb-3">AI Listing Description Tool</span>
+      <h1 class="fw-bold mb-3">House Listing Description Prompt Builder</h1>
+      <p class="lead mb-0">
+        Fill in the blanks, then copy the generated prompt into ChatGPT to create a polished listing description.
+      </p>
+    </section>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <div class="small-title">Step 1</div>
+              <h2 class="h4 fw-bold mb-1">Property Details</h2>
+              <p class="helper mb-0">Use objective details and avoid language that could imply buyer preference.</p>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" id="resetBtn">Reset</button>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Property Address or Area</label>
+              <input type="text" class="form-control prompt-field" id="address" placeholder="Example: 123 Main Street, Grovetown, GA">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Property Type</label>
+              <select class="form-select prompt-field" id="propertyType">
+                <option value="">Choose one</option>
+                <option>Single-family home</option>
+                <option>Townhome</option>
+                <option>Condo</option>
+                <option>New construction home</option>
+                <option>Investment property</option>
+                <option>Luxury home</option>
+                <option>Land / lot</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Bedrooms</label>
+              <input type="number" min="0" class="form-control prompt-field" id="beds" placeholder="4">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Bathrooms</label>
+              <input type="text" class="form-control prompt-field" id="baths" placeholder="2.5">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Square Feet</label>
+              <input type="text" class="form-control prompt-field" id="sqft" placeholder="2,350">
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label">Year Built</label>
+              <input type="text" class="form-control prompt-field" id="yearBuilt" placeholder="2024">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Neighborhood / Community</label>
+              <input type="text" class="form-control prompt-field" id="community" placeholder="Example: Clearwater Preserve">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Price</label>
+              <input type="text" class="form-control prompt-field" id="price" placeholder="Example: $389,900">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Top Features</label>
+              <textarea class="form-control prompt-field" id="features" rows="3" placeholder="Example: open floor plan, quartz countertops, covered back porch, fenced yard, large pantry"></textarea>
+              <div class="helper mt-1">Separate with commas for best results.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Kitchen Highlights</label>
+              <textarea class="form-control prompt-field" id="kitchen" rows="3" placeholder="Example: gas range, island, tile backsplash, stainless appliances"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Owner Suite Highlights</label>
+              <textarea class="form-control prompt-field" id="ownerSuite" rows="3" placeholder="Example: walk-in closet, double vanity, tiled shower"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Outdoor / Lot Features</label>
+              <textarea class="form-control prompt-field" id="outdoor" rows="3" placeholder="Example: covered patio, landscaped yard, wooded view"></textarea>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Nearby Objective Conveniences</label>
+              <textarea class="form-control prompt-field" id="nearby" rows="3" placeholder="Example: near shopping, dining, parks, I-20, Fort Eisenhower"></textarea>
+              <div class="helper mt-1">Keep this objective. Avoid describing who the home is “perfect for.”</div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Tone</label>
+              <select class="form-select prompt-field" id="tone">
+                <option>Warm and professional</option>
+                <option>Luxury and polished</option>
+                <option>Friendly and inviting</option>
+                <option>Clean and MLS-ready</option>
+                <option>Short and social-media friendly</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Length</label>
+              <select class="form-select prompt-field" id="length">
+                <option>150 to 200 words</option>
+                <option>100 to 150 words</option>
+                <option>200 to 250 words</option>
+                <option>Under 100 words</option>
+                <option>One short paragraph</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Call to Action</label>
+              <input type="text" class="form-control prompt-field" id="cta" value="Schedule your private showing today.">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Anything to Avoid Mentioning?</label>
+              <textarea class="form-control prompt-field" id="avoid" rows="2" placeholder="Example: Do not mention price reductions, seller motivation, or unfinished items."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 mt-4">
+          <div class="small-title">Optional</div>
+          <h2 class="h5 fw-bold mb-3">Output Options</h2>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input prompt-field" type="checkbox" id="includeMLS" checked>
+            <label class="form-check-label" for="includeMLS">
+              Include an MLS-style description
+            </label>
+          </div>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input prompt-field" type="checkbox" id="includeSocial" checked>
+            <label class="form-check-label" for="includeSocial">
+              Include a short social media caption
+            </label>
+          </div>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input prompt-field" type="checkbox" id="includeHeadline" checked>
+            <label class="form-check-label" for="includeHeadline">
+              Include 5 headline options
+            </label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input prompt-field" type="checkbox" id="includeCompliance" checked>
+            <label class="form-check-label" for="includeCompliance">
+              Include fair housing compliance check
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card p-4 sticky-lg-top" style="top: 20px;">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div>
+              <div class="small-title">Step 2</div>
+              <h2 class="h4 fw-bold mb-1">Generated Prompt</h2>
+              <p class="helper mb-0">Copy this into ChatGPT or your preferred AI tool.</p>
+            </div>
+          </div>
+
+          <div id="promptOutput"></div>
+
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-primary flex-fill" id="copyBtn">Copy Prompt</button>
+            <button class="btn btn-outline-primary" id="downloadBtn">Download .txt</button>
+          </div>
+
+          <div class="copy-status mt-2 d-none" id="copyStatus">Prompt copied!</div>
+
+          <div class="alert alert-warning mt-4 mb-0">
+            <strong>Reminder:</strong> Avoid language about protected classes, buyer type, family status, religion, disability, race, national origin, gender, sexual orientation, or who the home is “perfect for.”
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fields = document.querySelectorAll('.prompt-field');
+    const promptOutput = document.getElementById('promptOutput');
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const copyStatus = document.getElementById('copyStatus');
+
+    function getValue(id) {
+      const element = document.getElementById(id);
+
+      if (!element) return '';
+
+      if (element.type === 'checkbox') {
+        return element.checked;
+      }
+
+      return element.value.trim();
+    }
+
+    function line(label, value) {
+      return value ? `${label}: ${value}\n` : '';
+    }
+
+    function buildDeliverables() {
+      const deliverables = [];
+
+      if (getValue('includeMLS')) {
+        deliverables.push('1. A polished MLS-style listing description.');
+      }
+
+      if (getValue('includeSocial')) {
+        deliverables.push('2. A short social media caption with a clear call to action.');
+      }
+
+      if (getValue('includeHeadline')) {
+        deliverables.push('3. Five headline options for marketing the property.');
+      }
+
+      if (getValue('includeCompliance')) {
+        deliverables.push('4. A brief fair housing compliance review explaining any wording that should be adjusted.');
+      }
+
+      if (!deliverables.length) {
+        deliverables.push('1. A polished property listing description.');
+      }
+
+      return deliverables.join('\n');
+    }
+
+    function buildPrompt() {
+      const address = getValue('address');
+      const propertyType = getValue('propertyType');
+      const beds = getValue('beds');
+      const baths = getValue('baths');
+      const sqft = getValue('sqft');
+      const yearBuilt = getValue('yearBuilt');
+      const community = getValue('community');
+      const price = getValue('price');
+      const features = getValue('features');
+      const kitchen = getValue('kitchen');
+      const ownerSuite = getValue('ownerSuite');
+      const outdoor = getValue('outdoor');
+      const nearby = getValue('nearby');
+      const tone = getValue('tone');
+      const length = getValue('length');
+      const cta = getValue('cta');
+      const avoid = getValue('avoid');
+
+      let prompt = `You are a professional real estate copywriter. Create a property listing description using the details below.
+
+Important writing rules:
+- Use a ${tone || 'warm and professional'} tone.
+- Keep the description around ${length || '150 to 200 words'}.
+- Make the copy appealing, clear, and easy to read.
+- Use objective property details.
+- Do not make assumptions that are not listed.
+- Do not use wording that could violate fair housing rules.
+- Avoid references to protected classes, family status, religion, disability, race, national origin, gender, sexual orientation, or who the home is ideal/perfect for.
+- Avoid phrases like "perfect for families," "walk to church," "safe neighborhood," "exclusive community," "no children," or similar language.
+- Focus on features, layout, finishes, location conveniences, and lifestyle benefits tied to the property itself.
+
+Property details:
+`;
+
+      prompt += line('Address or area', address);
+      prompt += line('Property type', propertyType);
+      prompt += line('Bedrooms', beds);
+      prompt += line('Bathrooms', baths);
+      prompt += line('Square footage', sqft);
+      prompt += line('Year built', yearBuilt);
+      prompt += line('Neighborhood or community', community);
+      prompt += line('Price', price);
+      prompt += line('Top features', features);
+      prompt += line('Kitchen highlights', kitchen);
+      prompt += line('Owner suite highlights', ownerSuite);
+      prompt += line('Outdoor or lot features', outdoor);
+      prompt += line('Nearby objective conveniences', nearby);
+      prompt += line('Call to action', cta);
+      prompt += line('Do not mention', avoid);
+
+      prompt += `
+Please create:
+${buildDeliverables()}
+
+Before finalizing, review the copy for fair housing risk and replace any risky wording with neutral, property-focused language.`;
+
+      return prompt;
+    }
+
+    function updatePrompt() {
+      promptOutput.textContent = buildPrompt();
+    }
+
+    fields.forEach(field => {
+      field.addEventListener('input', updatePrompt);
+      field.addEventListener('change', updatePrompt);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const prompt = buildPrompt();
+
+      try {
+        await navigator.clipboard.writeText(prompt);
+        copyStatus.classList.remove('d-none');
+
+        setTimeout(() => {
+          copyStatus.classList.add('d-none');
+        }, 2000);
+      } catch (error) {
+        alert('Copy failed. Please highlight the prompt and copy manually.');
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const prompt = buildPrompt();
+      const blob = new Blob([prompt], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'listing-description-prompt.txt';
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      document.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(input => {
+        if (input.id === 'cta') {
+          input.value = 'Schedule your private showing today.';
+        } else {
+          input.value = '';
+        }
+      });
+
+      document.getElementById('propertyType').value = '';
+      document.getElementById('tone').value = 'Warm and professional';
+      document.getElementById('length').value = '150 to 200 words';
+
+      document.getElementById('includeMLS').checked = true;
+      document.getElementById('includeSocial').checked = true;
+      document.getElementById('includeHeadline').checked = true;
+      document.getElementById('includeCompliance').checked = true;
+
+      updatePrompt();
+    });
+
+    updatePrompt();
+  </script>
+</body>
+</html>
